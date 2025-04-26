@@ -82,20 +82,6 @@
             </datareader_qos>
         </qos_profile>
 
-        <!-- Profile for the Video streaming components -->
-        <qos_profile name="Video" base_name="BuiltinQosLib::Pattern.Streaming">
-            <datawriter_qos>
-                <publication_name>
-                    <name>VideoFrameWriter</name>
-                </publication_name>
-            </datawriter_qos>
-            <datareader_qos>
-                <subscription_name>
-                    <name>VideoFrameReader</name>
-                </subscription_name>
-            </datareader_qos>
-        </qos_profile>
-
         <!-- Camera Info Profile - For camera metadata -->
         <qos_profile name="CameraInfo" base_name="BuiltinQosLib::Generic.BestEffort">
             <datawriter_qos>
