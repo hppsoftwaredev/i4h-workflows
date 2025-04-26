@@ -14,6 +14,7 @@
 # limitations under the License.
 
 add_subdirectory(dds_camera_info_subscriber)
+add_subdirectory(dds_camera_info_publisher)
 
 include(RTIConnextDDS)
 add_rti_type_library(dds_camera_info ${CMAKE_CURRENT_SOURCE_DIR}/CameraInfo.idl UNBOUNDED)
