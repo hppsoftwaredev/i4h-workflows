@@ -24,13 +24,16 @@ set("BUILD_dds_operator_base" ON CACHE BOOL "Build dds_operator_base" FORCE)
 
 # Publisher Operator
 add_library(dds_hid_publisher SHARED
-  dds_hid_publisher.cpp
-  hid_device.cpp)
+  dds_hid_publisher.cpp)
+
 add_library(holoscan::ops::dds_hid_publisher ALIAS dds_hid_publisher)
+
 target_link_libraries(dds_hid_publisher PUBLIC
   dds_operator_base
   dds_hid_command
+  holoscan::ops::generic_hid_interface
 )
+
 target_include_directories(dds_hid_publisher PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
 )
