@@ -21,17 +21,10 @@
 
 #include "dds_operator_base.hpp"
 #include "InputCommand.hpp"
+#include "input_event.hpp"
+#include "../dds_hid_common.hpp"
 
 namespace holoscan::ops {
-
-// The RTI DDS generated InputCommand type cannot be used directly and therefore we need to define our own.
-struct InputEvent
-{
-    HIDDeviceType device_type;
-    int event_type;
-    int number;
-    int value;
-};
 
 /**
  * @brief Operator class to subscribe to a DDS hid stream.
