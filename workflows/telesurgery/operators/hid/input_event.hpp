@@ -29,6 +29,11 @@ struct InputEvent
     int number;
     int value;
     uint64_t hid_capture_timestamp;
+    uint64_t hid_publish_timestamp;
+    uint64_t hid_receive_timestamp;
+    uint64_t hid_to_sim_timestamp;
+    uint64_t hid_process_timestamp;
+    uint16_t message_id;
 };
 
 }  // namespace holoscan::ops

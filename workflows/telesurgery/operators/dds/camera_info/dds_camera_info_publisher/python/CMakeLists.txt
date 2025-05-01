@@ -18,5 +18,5 @@ include(add_pybind11_module)
 add_pybind11_module(
     CPP_CMAKE_TARGET dds_camera_info_publisher
     CLASS_NAME "DDSCameraInfoPublisherOp"
-    SOURCES dds_camera_info_publisher.cpp
+    SOURCES dds_camera_info_publisher.cpp ../../python/camera_info_bindings.cpp
 )

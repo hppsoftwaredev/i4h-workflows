@@ -21,14 +21,15 @@
 #include <memory>
 #include <string>
 
-#include "../dds_camera_info_publisher.hpp"
-#include "./dds_camera_info_publisher_pydoc.hpp"
-
-#include "../../../../operator_util.hpp"
 #include "holoscan/core/fragment.hpp"
 #include "holoscan/core/operator.hpp"
 #include "holoscan/core/operator_spec.hpp"
 
+#include "../dds_camera_info_publisher.hpp"
+#include "./dds_camera_info_publisher_pydoc.hpp"
+
+#include "../../../../operator_util.hpp"
+#include "../../python/camera_info_bindings.hpp"
 using std::string_literals::operator""s;
 using pybind11::literals::operator""_a;
 
@@ -84,8 +85,6 @@ PYBIND11_MODULE(_dds_camera_info_publisher, m) {
         .. currentmodule:: _dds_camera_info_publisher
         .. autosummary::
            :toctree: _generate
-           add
-           subtract
     )pbdoc";
 
 #ifdef VERSION_INFO
@@ -93,6 +92,9 @@ PYBIND11_MODULE(_dds_camera_info_publisher, m) {
 #else
   m.attr("__version__") = "dev";
 #endif
+
+  // Import the dedicated bindings module first
+  register_camera_info_bindings(m);
 
   py::class_<DDSCameraInfoPublisherOp,
              PyDDSCameraInfoPublisherOp,
@@ -117,5 +119,6 @@ PYBIND11_MODULE(_dds_camera_info_publisher, m) {
            doc::DDSCameraInfoPublisherOp::doc_DDSCameraInfoPublisherOp)
       .def("initialize", &DDSCameraInfoPublisherOp::initialize, doc::DDSCameraInfoPublisherOp::doc_initialize)
       .def("setup", &DDSCameraInfoPublisherOp::setup, "spec"_a, doc::DDSCameraInfoPublisherOp::doc_setup);
+
 }  // PYBIND11_MODULE NOLINT
 }  // namespace holoscan::ops
