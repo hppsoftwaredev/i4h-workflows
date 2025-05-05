@@ -19,3 +19,4 @@ project(telesurgery_operators CXX)
 # Add subdirectories for operators
 add_subdirectory(dds)
 add_subdirectory(hid)
+add_subdirectory(tensor_to_video_buffer)
