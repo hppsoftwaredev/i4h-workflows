@@ -35,6 +35,7 @@ class NVJpegDecoderOp(Operator):
     def setup(self, spec: OperatorSpec):
         spec.input("input")
         spec.output("output")
+        spec.output("camera")
 
     def start(self):
         self.nvjpeg = NvJpeg()
@@ -49,3 +50,4 @@ class NVJpegDecoderOp(Operator):
         stream.decode_latency = (time.time() - start) * 1000
 
         op_output.emit(stream, "output")
+        op_output.emit({"image": stream.data}, "camera")
